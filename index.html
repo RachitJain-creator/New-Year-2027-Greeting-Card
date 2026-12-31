@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07132f">
+<title>Happy New Year 2027</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 22px; font-family: Georgia, "Times New Roman", serif;
+    color: #fff7dc; background: #07132f;
+  }
+  .card {
+    width: min(900px, 100%); min-height: 620px; position: relative;
+    display: grid; place-items: center; overflow: hidden; border-radius: 22px;
+    background: #07132f;
+    background-position: center; background-size: cover;
+    border: 1px solid rgba(238,198,99,.75);
+    box-shadow: 0 22px 70px rgba(0,0,0,.48);
+  }
+  .firewheel {
+    position: absolute; left: 50%; top: 50%; width: min(54vw, 410px); aspect-ratio: 1;
+    z-index: 0; transform: translate(-50%, -50%); pointer-events: none;
+    border-radius: 50%;
+    background: repeating-conic-gradient(from 0deg, rgba(255,215,112,.98) 0deg 2deg, transparent 2deg 13deg, rgba(255,110,50,.85) 13deg 15deg, transparent 15deg 30deg);
+    filter: drop-shadow(0 0 9px #ff9b39) drop-shadow(0 0 24px #ff5c28);
+    animation: firewheel-spin 3s linear infinite, firewheel-glow 1.15s ease-in-out infinite alternate;
+    -webkit-mask: radial-gradient(circle, transparent 0 10%, #000 11% 16%, transparent 17% 20%, #000 21% 100%);
+    mask: radial-gradient(circle, transparent 0 10%, #000 11% 16%, transparent 17% 20%, #000 21% 100%);
+  }
+  .firewheel::before, .firewheel::after {
+    content: ""; position: absolute; inset: 8%; border-radius: 50%;
+    background: repeating-conic-gradient(from 7deg, transparent 0deg 5deg, rgba(255,240,168,.95) 5deg 6deg, transparent 6deg 22deg);
+    filter: blur(1px); animation: spark-flicker .42s steps(2,end) infinite alternate;
+  }
+  .firewheel::after {
+    inset: 18%; background: repeating-conic-gradient(from 13deg, transparent 0deg 12deg, rgba(255,115,40,.98) 12deg 13deg, transparent 13deg 27deg);
+    animation-duration: .7s; animation-direction: alternate-reverse;
+  }
+  .firewheel.wheel-left { left: 18%; top: 19%; width: 190px; animation-duration: 2.1s, .75s; }
+  .firewheel.wheel-right { left: 82%; top: 24%; width: 155px; animation-duration: 3.4s, 1.3s; animation-direction: reverse, alternate; }
+  .firewheel.wheel-lower-left { left: 24%; top: 83%; width: 135px; animation-duration: 2.8s, .9s; }
+  .firewheel.wheel-lower-right { left: 78%; top: 80%; width: 205px; animation-duration: 4s, 1.5s; animation-direction: reverse, alternate; }
+  .panel { position: relative; z-index: 1;
+    width: min(620px, calc(100% - 34px)); margin: 30px 0; padding: 34px 28px;
+    text-align: center; border: 1px solid rgba(238,198,99,.55);
+    border-radius: 18px; background: rgba(5,15,42,.78);
+    backdrop-filter: blur(5px); box-shadow: 0 10px 35px rgba(0,0,0,.25);
+  }
+  .eyebrow { color: #f3d27c; letter-spacing: 4px; text-transform: uppercase; font: 12px Arial,sans-serif; }
+  h1 { color: #f6d47e; font-size: clamp(30px, 6vw, 48px); margin: 14px 0 8px; }
+  .year { color: #f6d47e; font: bold clamp(45px, 9vw, 72px) Georgia,serif; letter-spacing: 12px; }
+  label { display: block; margin: 24px 0 9px; font: 14px Arial,sans-serif; color: #fff1c5; }
+  input {
+    width: 100%; max-width: 390px; padding: 14px 16px; border-radius: 10px;
+    border: 1px solid #dcb75e; outline: none; background: #fffdf5;
+    color: #14213d; font: 16px Arial,sans-serif; text-align: center;
+  }
+  textarea {
+    width: 100%; max-width: 390px; padding: 14px 16px; border-radius: 10px;
+    border: 1px solid #dcb75e; outline: none; background: #fffdf5;
+    color: #14213d; font: 16px/1.5 Arial,sans-serif; text-align: left; resize: vertical;
+  }
+  #customWish { white-space: pre-line; }
+  button {
+    display: inline-block; margin-top: 17px; padding: 13px 30px; border: 0;
+    border-radius: 999px; cursor: pointer; background: linear-gradient(135deg,#f6df9a,#d5a33f);
+    color: #14213d; font: bold 15px Arial,sans-serif; transition: transform .2s, filter .2s;
+  }
+  button:hover { transform: translateY(-2px); filter: brightness(1.07); }
+  .custom-fields { display: none; margin-top: 18px; }
+  .custom-fields textarea { width: 100%; min-height: 110px; padding: 12px; border-radius: 10px; border: 1px solid #dcb75e; font: 15px/1.5 Arial,sans-serif; resize: vertical; }
+  .custom-fields input { margin-top: 10px; }
+  #customWishText { white-space: pre-wrap; }  .custom-fields { display: none; margin-top: 18px; }
+  .custom-fields textarea { width: 100%; min-height: 110px; padding: 12px; border-radius: 10px; border: 1px solid #dcb75e; font: 15px/1.5 Arial,sans-serif; resize: vertical; }
+  .custom-fields input { margin-top: 10px; }
+  #customWishText { white-space: pre-wrap; }  .custom-fields { display: none; margin-top: 18px; }
+  .custom-fields textarea { width: 100%; min-height: 110px; padding: 12px; border-radius: 10px; border: 1px solid #dcb75e; font: 15px/1.5 Arial,sans-serif; resize: vertical; }
+  .custom-fields input { margin-top: 10px; }
+  #customWishText { white-space: pre-wrap; }  .hint { color: #d9dfed; font: 12px Arial,sans-serif; margin-top: 13px; }
+  #wish { display: none; animation: appear .8s ease both; }
+  #wish h2 { color: #f6d47e; font-size: clamp(27px,5vw,40px); margin: 8px 0 18px; }
+  #wish p { font: 16px/1.85 Arial,sans-serif; color: #f5f1e7; margin: 10px 0; }
+  #wish .from { margin-top: 22px; color: #f6d47e; font: bold 18px Georgia,serif; }
+  .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .secondary { background: transparent; border: 1px solid #e6c36f; color: #ffe7a8; }
+  @keyframes firewheel-spin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+  @keyframes firewheel-glow { from { opacity: .72; filter: drop-shadow(0 0 6px #ff9b39) drop-shadow(0 0 18px #ff5c28); } to { opacity: 1; filter: drop-shadow(0 0 14px #ffe079) drop-shadow(0 0 34px #ff5c28); } }
+  @keyframes spark-flicker { from { opacity: .5; } to { opacity: 1; } }
+  @keyframes appear { from {opacity:0; transform:translateY(16px) scale(.98)} to {opacity:1; transform:none} }
+  @media (max-width: 520px) {
+    .card { min-height: 680px; }
+    .panel { padding: 28px 19px; }
+    .firewheel { width: min(70vw, 410px); }
+    #wish p { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="firewheel" aria-hidden="true"></div>
+  <div class="firewheel wheel-left" aria-hidden="true"></div>
+  <div class="firewheel wheel-right" aria-hidden="true"></div>
+  <div class="firewheel wheel-lower-left" aria-hidden="true"></div>
+  <div class="firewheel wheel-lower-right" aria-hidden="true"></div>
+  <section class="panel" id="entry">
+    <div class="eyebrow">Create your own wish card</div>
+    <h1>Happy New Year</h1>
+    <div class="year">2027</div>
+    <label for="personName">Who is your wish for?</label>
+    <input id="personName" type="text" maxlength="45" placeholder="Recipient name" autocomplete="name">
+    <label for="customMessage">Write your New Year wish</label>
+    <textarea id="customMessage" maxlength="500" rows="4" placeholder="Add your own message, or leave blank for a ready-made wish"></textarea>
+    <label for="senderName">Your name</label>
+    <input id="senderName" type="text" maxlength="45" placeholder="Your name" value="Rachit Jain" autocomplete="name">
+    <br>
+    <button id="openButton" type="button">Create Wish Card ✨</button>
+    <div class="hint">Add a personal message or use the ready-made wish.</div>
+  </section>
+
+  <section class="panel" id="wish" aria-live="polite">
+    <div class="eyebrow">A heartfelt wish for</div>
+    <h2 id="greetingName">You</h2>
+    <p id="customWishText">🎉 <strong>Happy New Year 2027!</strong> 🎉</p>
+    <p>May this New Year bring you new hopes, fresh opportunities, endless happiness and countless reasons to smile.</p>
+    <p>May every day be filled with good health, peace, success and prosperity. May your dreams turn into reality, your hard work bring wonderful results, and every challenge become an opportunity to grow.</p>
+    <p>Wishing you and your family a wonderful year filled with love, laughter, blessings and beautiful moments.</p>
+    <p class="from" id="wishFrom">With warm wishes,<br>Rachit Jain ❤️</p>
+    <div class="actions">
+      <button type="button" class="secondary" id="againButton">Back</button>
+    </div>
+  </section>
+</main>
+<script>
+  const nameInput = document.getElementById('personName');
+  const entry = document.getElementById('entry');
+  const wish = document.getElementById('wish');
+  const greetingName = document.getElementById('greetingName');
+  const customMessage = document.getElementById('customMessage');
+  const senderName = document.getElementById('senderName');
+  const customWish = document.getElementById('customWish');
+  const senderDisplay = document.getElementById('senderDisplay');
+
+  function openWish() {
+    const name = nameInput.value.trim();
+    if (!name) {
+      nameInput.focus();
+      nameInput.placeholder = 'Please enter your name first';
+      return;
+    }
+    greetingName.textContent = name;
+    customWish.textContent = customMessage.value.trim() || 'May this New Year bring you new hopes, fresh opportunities, endless happiness, good health, peace, success and prosperity. Wishing you and your family a year filled with love, laughter, blessings and beautiful moments.';
+    senderDisplay.textContent = senderName.value.trim() || 'Your friend';
+    entry.style.display = 'none';
+    wish.style.display = 'block';
+  }
+
+  document.getElementById('createOwnButton').addEventListener('click', () => {
+    document.getElementById('customFields').style.display = 'block';
+    document.getElementById('customWish').focus();
+  });
+  document.getElementById('makeCustomButton').addEventListener('click', () => {
+    const message = document.getElementById('customWish').value.trim();
+    if (!message) { document.getElementById('customWish').focus(); return; }
+    const sender = document.getElementById('senderName').value.trim();
+    greetingName.textContent = nameInput.value.trim() || 'You';
+    document.getElementById('customWishText').textContent = message;
+    document.getElementById('wishFrom').textContent = sender ? `With warm wishes, ${sender} ❤️` : '';
+    entry.style.display = 'none'; wish.style.display = 'block';
+  });  document.getElementById('createOwnButton').addEventListener('click', () => {
+    document.getElementById('customFields').style.display = 'block';
+    document.getElementById('customWish').focus();
+  });
+  document.getElementById('makeCustomButton').addEventListener('click', () => {
+    const message = document.getElementById('customWish').value.trim();
+    if (!message) { document.getElementById('customWish').focus(); return; }
+    const sender = document.getElementById('senderName').value.trim();
+    greetingName.textContent = nameInput.value.trim() || 'You';
+    document.getElementById('customWishText').textContent = message;
+    document.getElementById('wishFrom').textContent = sender ? `With warm wishes, ${sender} ❤️` : '';
+    entry.style.display = 'none'; wish.style.display = 'block';
+  });  document.getElementById('createOwnButton').addEventListener('click', () => {
+    document.getElementById('customFields').style.display = 'block';
+    document.getElementById('customWish').focus();
+  });
+  document.getElementById('makeCustomButton').addEventListener('click', () => {
+    const message = document.getElementById('customWish').value.trim();
+    if (!message) { document.getElementById('customWish').focus(); return; }
+    const sender = document.getElementById('senderName').value.trim();
+    greetingName.textContent = nameInput.value.trim() || 'You';
+    document.getElementById('customWishText').textContent = message;
+    document.getElementById('wishFrom').textContent = sender ? `With warm wishes, ${sender} ❤️` : '';
+    entry.style.display = 'none'; wish.style.display = 'block';
+  });  document.getElementById('openButton').addEventListener('click', openWish);
+  nameInput.addEventListener('keydown', event => {
+    if (event.key === 'Enter') openWish();
+  });
+  document.getElementById('againButton').addEventListener('click', () => {
+    wish.style.display = 'none';
+    entry.style.display = 'block';
+    nameInput.focus();
+  });
+
+</script>
+</body>
+</html>
+
