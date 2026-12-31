@@ -85,7 +85,7 @@
   #wish p { font: 16px/1.85 Arial,sans-serif; color: #f5f1e7; margin: 10px 0; }
   #wish .from { margin-top: 22px; color: #f6d47e; font: bold 18px Georgia,serif; }
   .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-  .secondary { background: transparent; border: 1px solid #e6c36f; color: #ffe7a8; }
+  .secondary { background: transparent; border: 1px solid #e6c36f; color: #ffe7a8; }\n  #musicButton { margin: 10px 0 16px; padding: 10px 20px; }
   @keyframes firewheel-spin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
   @keyframes firewheel-glow { from { opacity: .72; filter: drop-shadow(0 0 6px #ff9b39) drop-shadow(0 0 18px #ff5c28); } to { opacity: 1; filter: drop-shadow(0 0 14px #ffe079) drop-shadow(0 0 34px #ff5c28); } }
   @keyframes spark-flicker { from { opacity: .5; } to { opacity: 1; } }
@@ -105,7 +105,7 @@
   <div class="firewheel wheel-right" aria-hidden="true"></div>
   <div class="firewheel wheel-lower-left" aria-hidden="true"></div>
   <div class="firewheel wheel-lower-right" aria-hidden="true"></div>
-  <section class="panel" id="entry">
+  <section class="panel" id="entry">\n    <button type="button" id="musicButton" class="secondary">▶ Play New Year Music</button>
     <div class="eyebrow">A little celebration for you</div>
     <h1>Happy New Year</h1>
     <div class="year">2027</div>
@@ -116,7 +116,7 @@
     <div class="hint">A personal New Year message is waiting for you.</div>
   </section>
 
-  <section class="panel" id="wish" aria-live="polite">
+  <section class="panel" id="wish" aria-live="polite">\n    <button type="button" id="musicButtonWish" class="secondary">▶ Play New Year Music</button>
     <div class="eyebrow">A heartfelt wish for</div>
     <h2 id="greetingName">You</h2>
     <p id="customWishText">🎉 <strong>Happy New Year 2027!</strong> 🎉</p>
@@ -156,6 +156,34 @@
     entry.style.display = 'block';
     nameInput.focus();
   });
+
+  let audioContext;
+  let musicTimer;
+  let musicPlaying = false;
+  const notes = [523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5,880,783.99,659.25,523.25];
+  let noteIndex = 0;
+  function playNote() {
+    if (!musicPlaying) return;
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = notes[noteIndex++ % notes.length];
+    gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.12, audioContext.currentTime + 0.025);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.32);
+    osc.connect(gain); gain.connect(audioContext.destination);
+    osc.start(); osc.stop(audioContext.currentTime + 0.34);
+  }
+  function toggleMusic() {
+    if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioContext.state === 'suspended') audioContext.resume();
+    musicPlaying = !musicPlaying;
+    if (musicPlaying) { playNote(); musicTimer = setInterval(playNote, 360); }
+    else clearInterval(musicTimer);
+    document.querySelectorAll('#musicButton, #musicButtonWish').forEach(button =>
+      button.textContent = musicPlaying ? '■ Stop New Year Music' : '▶ Play New Year Music');
+  }
+  document.querySelectorAll('#musicButton, #musicButtonWish').forEach(button => button.addEventListener('click', toggleMusic));
 </script>
 </body>
 </html>
