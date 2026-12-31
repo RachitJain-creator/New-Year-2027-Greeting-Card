@@ -137,6 +137,7 @@
     </div>
   </section>
 </main>
+<audio id="backgroundMusic" src="2016_Dear_Zindagi_-_Love_You_Zindagi_(mp3.pm).m4a" preload="metadata" loop></audio>
 <script>
   const nameInput = document.getElementById('personName');
   const entry = document.getElementById('entry');
@@ -167,54 +168,24 @@
     nameInput.focus();
   });
 
-  let audioContext;
-  let musicTimer;
-  let musicPlaying = false;
-  const notes = [523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5,880,783.99,659.25,523.25];
-  let noteIndex = 0;
-  function playNote() {
-    if (!musicPlaying) return;
-    const osc = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    osc.type = 'sine';
-    osc.frequency.value = notes[noteIndex++ % notes.length];
-    gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.12, audioContext.currentTime + 0.025);
-    gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.32);
-    osc.connect(gain); gain.connect(audioContext.destination);
-    osc.start(); osc.stop(audioContext.currentTime + 0.34);
+  const backgroundMusic = document.getElementById('backgroundMusic');
+  function syncMusicButtons() {
+    document.querySelectorAll('#musicButton, #musicButtonWish').forEach(button =>
+      button.textContent = backgroundMusic.paused ? '▶ Play Song' : '■ Stop Song');
+  }
+  async function toggleMusic() {
+    if (backgroundMusic.paused) {
+      try { await backgroundMusic.play(); } catch (error) { console.error('Audio playback failed', error); }
+    } else {
+      backgroundMusic.pause();
+    }
+    syncMusicButtons();
   }
   function startMusic() {
-    if (!musicPlaying) toggleMusic();
+    if (backgroundMusic.paused) toggleMusic();
   }
-  function launchCelebration() {
-    const layer = document.getElementById('celebrationLayer');
-    layer.replaceChildren();
-    const colors = ['#ffd76f','#ff7043','#fff1c5','#7ee6d0','#e68aff'];
-    for (let i = 0; i < 80; i++) {
-      const piece = document.createElement('i');
-      piece.className = 'confetti'; piece.style.left = Math.random()*100 + '%';
-      piece.style.backgroundColor = colors[i % colors.length];
-      piece.style.animationDelay = Math.random()*1.1 + 's';
-      piece.style.setProperty('--drift', (Math.random()*240-120) + 'px');
-      layer.appendChild(piece);
-    }
-    for (let i=0;i<6;i++) {
-      const burst = document.createElement('i'); burst.className='burst';
-      burst.style.left=(12+Math.random()*76)+'%'; burst.style.top=(15+Math.random()*60)+'%';
-      burst.style.animationDelay=(Math.random()*.9)+'s'; layer.appendChild(burst);
-    }
-    setTimeout(() => layer.replaceChildren(), 5200);
-  }
-  function toggleMusic() {
-    if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioContext.state === 'suspended') audioContext.resume();
-    musicPlaying = !musicPlaying;
-    if (musicPlaying) { playNote(); musicTimer = setInterval(playNote, 360); }
-    else clearInterval(musicTimer);
-    document.querySelectorAll('#musicButton, #musicButtonWish').forEach(button =>
-      button.textContent = musicPlaying ? '■ Stop New Year Music' : '▶ Play New Year Music');
-  }
+  backgroundMusic.addEventListener('play', syncMusicButtons);
+  backgroundMusic.addEventListener('pause', syncMusicButtons);
   document.querySelectorAll('#musicButton, #musicButtonWish').forEach(button => button.addEventListener('click', toggleMusic));
 </script>
 </body>
