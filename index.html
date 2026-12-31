@@ -140,69 +140,26 @@
   const greetingName = document.getElementById('greetingName');
   const customMessage = document.getElementById('customMessage');
   const senderName = document.getElementById('senderName');
-  const customWish = document.getElementById('customWish');
-  const senderDisplay = document.getElementById('senderDisplay');
 
   function openWish() {
     const name = nameInput.value.trim();
-    if (!name) {
-      nameInput.focus();
-      nameInput.placeholder = 'Please enter your name first';
-      return;
-    }
+    if (!name) { nameInput.focus(); nameInput.placeholder = 'Please enter your name first'; return; }
     greetingName.textContent = name;
-    customWish.textContent = customMessage.value.trim() || 'May this New Year bring you new hopes, fresh opportunities, endless happiness, good health, peace, success and prosperity. Wishing you and your family a year filled with love, laughter, blessings and beautiful moments.';
-    senderDisplay.textContent = senderName.value.trim() || 'Your friend';
+    document.getElementById('customWishText').textContent =
+      customMessage.value.trim() || 'May this New Year bring you new hopes, fresh opportunities, endless happiness, good health, peace, success and prosperity. Wishing you and your family a year filled with love, laughter, blessings and beautiful moments.';
+    document.getElementById('wishFrom').textContent =
+      'With warm wishes, ' + (senderName.value.trim() || 'Your friend') + ' ❤️';
     entry.style.display = 'none';
     wish.style.display = 'block';
   }
 
-  document.getElementById('createOwnButton').addEventListener('click', () => {
-    document.getElementById('customFields').style.display = 'block';
-    document.getElementById('customWish').focus();
-  });
-  document.getElementById('makeCustomButton').addEventListener('click', () => {
-    const message = document.getElementById('customWish').value.trim();
-    if (!message) { document.getElementById('customWish').focus(); return; }
-    const sender = document.getElementById('senderName').value.trim();
-    greetingName.textContent = nameInput.value.trim() || 'You';
-    document.getElementById('customWishText').textContent = message;
-    document.getElementById('wishFrom').textContent = sender ? `With warm wishes, ${sender} ❤️` : '';
-    entry.style.display = 'none'; wish.style.display = 'block';
-  });  document.getElementById('createOwnButton').addEventListener('click', () => {
-    document.getElementById('customFields').style.display = 'block';
-    document.getElementById('customWish').focus();
-  });
-  document.getElementById('makeCustomButton').addEventListener('click', () => {
-    const message = document.getElementById('customWish').value.trim();
-    if (!message) { document.getElementById('customWish').focus(); return; }
-    const sender = document.getElementById('senderName').value.trim();
-    greetingName.textContent = nameInput.value.trim() || 'You';
-    document.getElementById('customWishText').textContent = message;
-    document.getElementById('wishFrom').textContent = sender ? `With warm wishes, ${sender} ❤️` : '';
-    entry.style.display = 'none'; wish.style.display = 'block';
-  });  document.getElementById('createOwnButton').addEventListener('click', () => {
-    document.getElementById('customFields').style.display = 'block';
-    document.getElementById('customWish').focus();
-  });
-  document.getElementById('makeCustomButton').addEventListener('click', () => {
-    const message = document.getElementById('customWish').value.trim();
-    if (!message) { document.getElementById('customWish').focus(); return; }
-    const sender = document.getElementById('senderName').value.trim();
-    greetingName.textContent = nameInput.value.trim() || 'You';
-    document.getElementById('customWishText').textContent = message;
-    document.getElementById('wishFrom').textContent = sender ? `With warm wishes, ${sender} ❤️` : '';
-    entry.style.display = 'none'; wish.style.display = 'block';
-  });  document.getElementById('openButton').addEventListener('click', openWish);
-  nameInput.addEventListener('keydown', event => {
-    if (event.key === 'Enter') openWish();
-  });
+  document.getElementById('openButton').addEventListener('click', openWish);
+  nameInput.addEventListener('keydown', event => { if (event.key === 'Enter') openWish(); });
   document.getElementById('againButton').addEventListener('click', () => {
     wish.style.display = 'none';
     entry.style.display = 'block';
     nameInput.focus();
   });
-
 </script>
 </body>
 </html>
