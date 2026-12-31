@@ -106,18 +106,14 @@
   <div class="firewheel wheel-lower-left" aria-hidden="true"></div>
   <div class="firewheel wheel-lower-right" aria-hidden="true"></div>
   <section class="panel" id="entry">
-    <div class="eyebrow">Create your own wish card</div>
+    <div class="eyebrow">A little celebration for you</div>
     <h1>Happy New Year</h1>
     <div class="year">2027</div>
-    <label for="personName">Who is your wish for?</label>
-    <input id="personName" type="text" maxlength="45" placeholder="Recipient name" autocomplete="name">
-    <label for="customMessage">Write your New Year wish</label>
-    <textarea id="customMessage" maxlength="500" rows="4" placeholder="Add your own message, or leave blank for a ready-made wish"></textarea>
-    <label for="senderName">Your name</label>
-    <input id="senderName" type="text" maxlength="45" placeholder="Your name" value="Rachit Jain" autocomplete="name">
+    <label for="personName">Enter your name to open your special wish</label>
+    <input id="personName" type="text" maxlength="45" placeholder="Enter your name" autocomplete="name">
     <br>
-    <button id="openButton" type="button">Create Wish Card ✨</button>
-    <div class="hint">Add a personal message or use the ready-made wish.</div>
+    <button id="openButton" type="button">Open Your Wish ✨</button>
+    <div class="hint">A personal New Year message is waiting for you.</div>
   </section>
 
   <section class="panel" id="wish" aria-live="polite">
@@ -138,23 +134,23 @@
   const entry = document.getElementById('entry');
   const wish = document.getElementById('wish');
   const greetingName = document.getElementById('greetingName');
-  const customMessage = document.getElementById('customMessage');
-  const senderName = document.getElementById('senderName');
 
   function openWish() {
     const name = nameInput.value.trim();
-    if (!name) { nameInput.focus(); nameInput.placeholder = 'Please enter your name first'; return; }
+    if (!name) {
+      nameInput.focus();
+      nameInput.placeholder = 'Please enter your name first';
+      return;
+    }
     greetingName.textContent = name;
-    document.getElementById('customWishText').textContent =
-      customMessage.value.trim() || 'May this New Year bring you new hopes, fresh opportunities, endless happiness, good health, peace, success and prosperity. Wishing you and your family a year filled with love, laughter, blessings and beautiful moments.';
-    document.getElementById('wishFrom').textContent =
-      'With warm wishes, ' + (senderName.value.trim() || 'Your friend') + ' ❤️';
     entry.style.display = 'none';
     wish.style.display = 'block';
   }
 
   document.getElementById('openButton').addEventListener('click', openWish);
-  nameInput.addEventListener('keydown', event => { if (event.key === 'Enter') openWish(); });
+  nameInput.addEventListener('keydown', event => {
+    if (event.key === 'Enter') openWish();
+  });
   document.getElementById('againButton').addEventListener('click', () => {
     wish.style.display = 'none';
     entry.style.display = 'block';
