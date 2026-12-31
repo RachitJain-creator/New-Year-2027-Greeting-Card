@@ -137,7 +137,7 @@
     </div>
   </section>
 </main>
-<audio id="backgroundMusic" src="2016_Dear_Zindagi_-_Love_You_Zindagi_(mp3.pm).m4a" preload="metadata" loop controls aria-label="New Year song controls"></audio>
+<audio id="backgroundMusic" src="2016_Dear_Zindagi_-_Love_You_Zindagi_(mp3.pm).m4a" preload="auto" loop controls aria-label="New Year song controls"></audio>
 <script>
   const nameInput = document.getElementById('personName');
   const entry = document.getElementById('entry');
@@ -169,8 +169,15 @@
   });
 
   const backgroundMusic = document.getElementById('backgroundMusic');
-  function startMusic() {
-    if (backgroundMusic.paused) backgroundMusic.play().catch(error => console.warn('Playback needs user interaction', error));
+  async function startMusic() {
+    if (backgroundMusic.paused) {
+      try {
+        backgroundMusic.currentTime = 0;
+        await backgroundMusic.play();
+      } catch (error) {
+        console.error('The song could not start:', error);
+      }
+    }
   }
 </script>
 </body>
