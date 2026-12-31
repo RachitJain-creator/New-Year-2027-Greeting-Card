@@ -20,6 +20,11 @@
     border: 1px solid rgba(238,198,99,.75);
     box-shadow: 0 22px 70px rgba(0,0,0,.48);
   }
+  .celebration-layer { position:absolute; inset:0; z-index:2; overflow:hidden; pointer-events:none; }
+  .confetti { position:absolute; top:-20px; width:8px; height:14px; border-radius:2px; animation: confetti-fall 3.2s ease-in forwards; }
+  .burst { position:absolute; width:8px; height:8px; border-radius:50%; background:radial-gradient(circle,#fff7bd 0 15%,#ffd45e 18%,#ff7438 45%,transparent 70%); animation: burst-pop 1.1s ease-out forwards; }
+  @keyframes confetti-fall { to { transform:translate3d(var(--drift),105vh,0) rotate(720deg); opacity:0; } }
+  @keyframes burst-pop { from { transform:scale(.1); opacity:1; } to { transform:scale(18); opacity:0; } }
   .firewheel {
     position: absolute; left: 50%; top: 50%; width: min(54vw, 410px); aspect-ratio: 1;
     z-index: 0; transform: translate(-50%, -50%); pointer-events: none;
@@ -101,6 +106,7 @@
 </head>
 <body>
 <main class="card">
+  <div class="celebration-layer" id="celebrationLayer" aria-hidden="true"></div>
   <div class="firewheel" aria-hidden="true"></div>
   <div class="firewheel wheel-left" aria-hidden="true"></div>
   <div class="firewheel wheel-right" aria-hidden="true"></div>
@@ -147,6 +153,8 @@
     greetingName.textContent = name;
     entry.style.display = 'none';
     wish.style.display = 'block';
+    startMusic();
+    launchCelebration();
   }
 
   document.getElementById('openButton').addEventListener('click', openWish);
@@ -175,6 +183,28 @@
     gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.32);
     osc.connect(gain); gain.connect(audioContext.destination);
     osc.start(); osc.stop(audioContext.currentTime + 0.34);
+  }
+  function startMusic() {
+    if (!musicPlaying) toggleMusic();
+  }
+  function launchCelebration() {
+    const layer = document.getElementById('celebrationLayer');
+    layer.replaceChildren();
+    const colors = ['#ffd76f','#ff7043','#fff1c5','#7ee6d0','#e68aff'];
+    for (let i = 0; i < 80; i++) {
+      const piece = document.createElement('i');
+      piece.className = 'confetti'; piece.style.left = Math.random()*100 + '%';
+      piece.style.backgroundColor = colors[i % colors.length];
+      piece.style.animationDelay = Math.random()*1.1 + 's';
+      piece.style.setProperty('--drift', (Math.random()*240-120) + 'px');
+      layer.appendChild(piece);
+    }
+    for (let i=0;i<6;i++) {
+      const burst = document.createElement('i'); burst.className='burst';
+      burst.style.left=(12+Math.random()*76)+'%'; burst.style.top=(15+Math.random()*60)+'%';
+      burst.style.animationDelay=(Math.random()*.9)+'s'; layer.appendChild(burst);
+    }
+    setTimeout(() => layer.replaceChildren(), 5200);
   }
   function toggleMusic() {
     if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
